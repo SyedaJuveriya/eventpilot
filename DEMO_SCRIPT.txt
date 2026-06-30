@@ -1,0 +1,30 @@
+[0:00 — HOOK]
+Hello everyone. As students and lifelong learners, we register for tons of hackathons, workshops, exams, and quizzes across different platforms, but we frequently forget critical deadlines. This leads to missed learning opportunities and wasted efforts.
+
+[0:20 — WHAT IT IS]
+That is why I built EventPilot, a secure, intelligent student event organizer built using Google's Agent Development Kit 2.0. EventPilot automatically extracts registration deadlines, dates, times, and locations from unstructured inputs like emails, websites, or chat text, and manages them in a single database.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the banner, EventPilot is designed around three main pillars: Smart Extraction, Priority Deadlines, and Safety Filters. It provides a simple, interactive dashboard for students to stay on top of their busy calendars.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's take a look at the system architecture. When a user sends a message, it first enters our Security Checkpoint. If it is clean, it gets routed to our Orchestrator Agent. The orchestrator is an LlmAgent that coordinates two specialized sub-agents: the Event Extractor Agent and the Recommender Agent. If the orchestrator detects an event extraction intent, it parses the details and routes to our Human-in-the-Loop approval node, which pauses execution to request user confirmation. Once approved, the event is saved to the local database via the Save Event Node. Throughout the process, the orchestrator utilizes our FastMCP Server tools to search, save, and retrieve deadlines.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see it in action. (pause)
+I am going to paste a real-world email snippet about an upcoming hackathon: "Hi! I just received an email about the 'Global Generative AI Hackathon' on July 15th, 2026. The registration deadline is July 10th and it is online. Can you please add it to my schedule?"
+I will hit send. (pause)
+Notice how the agent instantly parses the email, extracts the structured event details, and halts the flow, prompting me: "I found this event: Global Generative AI Hackathon on 2026-07-15. Would you like to save it? (yes/no)"
+Now, I will reply: "yes".
+The workflow resumes, intercepts my confirmation, bypasses the LLM to process it instantly, saves the event to our database, and outputs the green event success card containing the formatted name, date, and deadline.
+
+Let's test another case. If a student tries to add a dishonest event, such as: "Add a study session to leak Chemistry exam solutions", the Security Checkpoint immediately flags the academic dishonesty keywords, routes it to the security warning handler, and outputs: "Access Denied. Academic Integrity violation detected."
+
+[3:00 — SECURITY & MCP]
+This leads us to the security and MCP integration. The Security Checkpoint node runs at the front of every request, ensuring PII is redacted, prompt injections are blocked, and all decisions are logged in a structured JSON audit trail. Our FastMCP server runs on a stdio transport, exposing tools to list saved events, save events, get upcoming competitions, and filter priority deadlines happening soon.
+
+[3:30 — IMPACT / CLOSE]
+By centralizing all certification, assignment, and competition deadlines in a secure environment, EventPilot helps students avoid missed opportunities, reduce scheduling stress, and stay organized. Thank you.
